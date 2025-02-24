@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A* Fleet Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>A* Fleet Planner</h1>
+      <p>Interactive pathfinding lab for autonomous routing in obstacle-heavy environments.</p>
+    </header>
+
+    <section class="layout">
+      <div class="canvas-card">
+        <div class="toolbar">
+          <div class="tool-group" role="group" aria-label="Editing tools">
+            <button data-tool="wall" class="tool active">Wall</button>
+            <button data-tool="erase" class="tool">Erase</button>
+            <button data-tool="start" class="tool">Set Start</button>
+            <button data-tool="goal" class="tool">Set Goal</button>
+          </div>
+          <button id="randomBtn">Random Maze</button>
+          <button id="solveBtn">Run A*</button>
+          <button id="clearPathBtn">Clear Path</button>
+          <button id="resetBtn" class="danger">Reset Grid</button>
+        </div>
+        <canvas id="gridCanvas" width="1080" height="600"></canvas>
+      </div>
+
+      <aside class="panel">
+        <h2>Metrics</h2>
+        <div class="stats">
+          <article><span>Status</span><strong id="statusStat">idle</strong></article>
+          <article><span>Expanded Nodes</span><strong id="expandedStat">0</strong></article>
+          <article><span>Path Length</span><strong id="pathStat">0</strong></article>
+          <article><span>Runtime</span><strong id="runtimeStat">0 ms</strong></article>
+        </div>
+
+        <h2>Mission Notes</h2>
+        <ul class="notes">
+          <li>Paint walls to model blocked cells.</li>
+          <li>Set start and goal positions with dedicated tools.</li>
+          <li>A* uses Manhattan heuristic on 4-direction movement.</li>
+          <li>Animation shows frontier expansion before final route.</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

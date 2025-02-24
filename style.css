@@ -1,0 +1,149 @@
+:root {
+  --bg: #081614;
+  --bg2: #122924;
+  --card: rgba(18, 41, 36, 0.9);
+  --line: rgba(101, 183, 161, 0.33);
+  --text: #ebfbf7;
+  --muted: #a9d8cd;
+  --accent: #4bd0ad;
+  --accent2: #f4d35e;
+  --danger: #e96b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Gill Sans", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(75, 208, 173, 0.2), transparent 35%),
+    radial-gradient(circle at 86% 4%, rgba(244, 211, 94, 0.18), transparent 34%),
+    linear-gradient(150deg, #040b09, #10231f 45%, #081513);
+}
+
+.shell {
+  width: min(1260px, 95vw);
+  margin: 2rem auto;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.layout {
+  margin-top: 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 2.2fr 1fr;
+}
+
+.canvas-card,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+}
+
+.canvas-card {
+  padding: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.tool-group {
+  display: flex;
+  gap: 0.45rem;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 0.62rem;
+  background: linear-gradient(150deg, #1f4a42, #163a33);
+  color: var(--text);
+  padding: 0.54rem 0.82rem;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent2);
+}
+
+button.active,
+button.tool.active {
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 1px rgba(244, 211, 94, 0.5) inset;
+}
+
+button.danger:hover {
+  border-color: var(--danger);
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(101, 183, 161, 0.3);
+  border-radius: 0.7rem;
+  background: rgba(8, 20, 18, 0.84);
+}
+
+.panel {
+  padding: 1rem;
+}
+
+.panel h2 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 1rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.stats article {
+  border: 1px solid rgba(101, 183, 161, 0.27);
+  border-radius: 0.58rem;
+  background: rgba(22, 50, 45, 0.68);
+  padding: 0.45rem 0.55rem;
+}
+
+.stats span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.stats strong {
+  font-family: "Consolas", "Monaco", monospace;
+}
+
+.notes {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+  color: #daf2ec;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 1060px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
